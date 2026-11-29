@@ -1,30 +1,23 @@
-import Footer from "./components/Footer.jsx";
-import Header from "./components/Header.jsx";
-import Menu from "./components/Menu.jsx";
-import MenuItem from "./components/MenuItem.jsx";
+import BannerPromocion from "./components/BannerPromocion.jsx";
+import FichaOrigen from "./components/FichaOrigen.jsx";
 
-const menuItem = {
+const bannerProm = {
   id: 1,
-  iceCream: {
-      id: 3,
-      name: "Mora silvestre",
-      imagePath: "/images/mora.svg", 
-  },
-  price: 1.5,
-  desciprtion: "Mora de Ambato",
-  inStock: true,
-};
+  image: "/images/coffee-beans.png",
+  discount: 100,
+  title: "¡Envío gratis por tiempo limitado!",
+  description: "Por la compra de 3 o más bolsas de especialidad a todo el país",
+  code: "ENVIOGRATIS",
+  action: "Ver variedades"
+}
 
 const App = () => {
   return(
   <>
     <main>
-      <Header />
-      <Menu>
-        <MenuItem menuItem={menuItem} />
-      </Menu>
-    </main> 
-    <Footer />
+        <BannerPromocion bannerPromocion={bannerProm} />
+        <FichaOrigen/>
+    </main>
   </>
   );
 };
