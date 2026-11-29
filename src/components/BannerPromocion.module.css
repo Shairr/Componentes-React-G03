@@ -1,0 +1,108 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Plus+Jakarta+Sans:wght@400;700&display=swap');
+
+.ban-prom {
+    display: flex;
+    width: 100%;
+    margin: 10px 0;
+    padding: 30px 30px 50px;
+    align-items: center;
+    justify-content: space-between;
+    overflow: hidden;
+    position: relative;
+    border-radius: 10px;
+    box-sizing: border-box;
+    color: var(--color-fondo, #fbf8f4);
+    font-family: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+    background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E"),
+        linear-gradient(110deg, var(--color-marca, #BD8447) 25%, var(--color-texto, #8D5F2E) 100%);
+    background-size:
+        200px 200px,
+        cover;
+    background-blend-mode: overlay, normal;
+    box-shadow: 4px 4px 2px saddlebrown;
+}
+
+.ban-prom__img {
+    flex: 0 0 35%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+}
+
+.ban-prom__img img {
+    max-width: 80%;
+    height: auto;
+    object-fit: contain;
+}
+
+.ban-prom__msg {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    text-align: left;
+    padding-left: 50px;
+}
+
+.ban-prom__msg h3 {
+    margin: 20px 0;
+    font-family: inherit;
+    font-size: 2.6rem;
+    font-weight: 800;
+    color: inherit;
+    text-transform: uppercase;
+    line-height: 1.1;
+    text-shadow: 1px 1px 1px saddlebrown;
+}
+
+.ban-prom__msg p {
+    font-weight: 500;
+    margin: 0 0 20px 0;
+    font-size: 1.1rem;
+    line-height: 1.5;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    text-shadow: 1px 1px 1px saddlebrown;
+}
+
+.ban-prom__disc{
+    color: #FFCF4A;
+    font-size: 3.6rem;
+    text-shadow: 2px 2px 2px saddlebrown;
+    font-style: italic;
+    font-family: serif;
+}
+
+.ban-prom__code{
+    font-weight: bold;
+    color: #FFCF4A;
+    text-shadow: 2px 2px 2px saddlebrown;
+    font-style: italic;
+}
+
+.ban-prom__msg button {
+    background-color: var(--color-acento, #FFCF4A);
+    border: none;
+    padding: 12px 24px;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    transition: transform ease-out 0.1s;
+}
+
+.ban-prom__msg button:hover {
+    background-color: var(--color-fondo, #fbf8f4);
+    transform: translateY(-1px);
+}
+
+.ban-prom__act {
+    color: var(--color-texto, #3b2618);
+    font-weight: bold;
+    font-size: 1rem;
+}
