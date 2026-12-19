@@ -4,13 +4,18 @@ import Section from "./components/Section.jsx";
 import FeatureCard from "./components/FeatureCard.jsx";
 import CategoryFilter from "./components/CategoryFilter.jsx";
 import ProductCard from "./components/ProductCard.jsx";
+import SubscriptionBanner from "./components/SubscriptionBanner.jsx";
+import Footer from "./components/Footer.jsx";
 import { initialFeatures } from "./data/features.js";
 import { categories, initialProducts } from "./data/products.js";
+import { subscriptionPlan } from "./data/subscription.js";
+import { footerData } from "./data/footer.js";
 
 const App = () => {
   const [expandedFeatureId, setExpandedFeatureId] = useState(null);
   const [selectedCategory, setSelectedCategory] = useState("Todos");
   const [order, setOrder] = useState([]);
+  const [isSubscribed, setIsSubscribed] = useState(false);
 
   const handleToggleFeature = (id) => {
     setExpandedFeatureId((prev) => (prev === id ? null : id));
@@ -42,6 +47,10 @@ const App = () => {
     setOrder([]);
   };
 
+  const handleToggleSubscription = () => {
+    setIsSubscribed((prev) => !prev);
+  };
+
   const selectedFeature = initialFeatures.find(
     (feature) => feature.id === expandedFeatureId,
   );
@@ -60,10 +69,15 @@ const App = () => {
   );
 
   return (
-    <main>
-      <h1>CAFETAL — Café de Especialidad</h1>
+    <>
+      <main id="inicio">
+        <h1>CAFETAL — Café de Especialidad</h1>
 
-      <Section eyebrow="Catálogo de temporada" title="Nuestros cafés recién tostados">
+        <div id="catalogo">
+          <Section
+            eyebrow="Catálogo de temporada"
+            title="Nuestros cafés recién tostados"
+          >
         <div className={styles.catalogToolbar}>
           <CategoryFilter
             categories={categories}
@@ -104,31 +118,44 @@ const App = () => {
             ))}
           </div>
         )}
-      </Section>
+          </Section>
+        </div>
 
-      <Section eyebrow="Nuestra esencia" title="Origen y especificaciones">
-        {initialFeatures.map((feature) => (
-          <FeatureCard
-            key={feature.id}
-            feature={feature}
-            isExpanded={expandedFeatureId === feature.id}
-            onToggle={handleToggleFeature}
-          />
-        ))}
-      </Section>
+        <div id="origen">
+          <Section eyebrow="Nuestra esencia" title="Origen y especificaciones">
+            {initialFeatures.map((feature) => (
+              <FeatureCard
+                key={feature.id}
+                feature={feature}
+                isExpanded={expandedFeatureId === feature.id}
+                onToggle={handleToggleFeature}
+              />
+            ))}
+          </Section>
+        </div>
 
-      <Section eyebrow="Detalle activo" title="Ficha seleccionada">
-        <p aria-live="polite">
-          {selectedFeature ? (
-            <>
-              <strong>{selectedFeature.title}:</strong> {selectedFeature.details}
-            </>
-          ) : (
-            "Selecciona «Ver especificaciones» en cualquier ficha para consultar su detalle."
-          )}
-        </p>
-      </Section>
-    </main>
+        <Section eyebrow="Detalle activo" title="Ficha seleccionada">
+          <p aria-live="polite">
+            {selectedFeature ? (
+              <>
+                <strong>{selectedFeature.title}:</strong>{" "}
+                {selectedFeature.details}
+              </>
+            ) : (
+              "Selecciona «Ver especificaciones» en cualquier ficha para consultar su detalle."
+            )}
+          </p>
+        </Section>
+
+        <SubscriptionBanner
+          plan={subscriptionPlan}
+          subscribed={isSubscribed}
+          onSubscribe={handleToggleSubscription}
+        />
+      </main>
+
+      <Footer footer={footerData} />
+    </>
   );
 };
 
