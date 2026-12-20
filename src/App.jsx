@@ -1,20 +1,35 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import styles from "./App.module.css";
+import Navbar from "./components/Navbar.jsx";
 import Section from "./components/Section.jsx";
 import FeatureCard from "./components/FeatureCard.jsx";
 import CategoryFilter from "./components/CategoryFilter.jsx";
 import ProductCard from "./components/ProductCard.jsx";
+import TestimonialCard from "./components/TestimonialCard.jsx";
 import SubscriptionBanner from "./components/SubscriptionBanner.jsx";
 import Footer from "./components/Footer.jsx";
+import { navbarData } from "./data/navbar.js";
 import { initialFeatures } from "./data/features.js";
 import { categories, initialProducts } from "./data/products.js";
+import { initialTestimonials } from "./data/testimonials.js";
 import { subscriptionPlan } from "./data/subscription.js";
 import { footerData } from "./data/footer.js";
+
+const ORDER_STORAGE_KEY = "cafetal_order";
+const BASE_TITLE = "CAFETAL — Café de Especialidad";
 
 const App = () => {
   const [expandedFeatureId, setExpandedFeatureId] = useState(null);
   const [selectedCategory, setSelectedCategory] = useState("Todos");
-  const [order, setOrder] = useState([]);
+  const [order, setOrder] = useState(() => {
+    try {
+      const saved = window.localStorage.getItem(ORDER_STORAGE_KEY);
+      const parsed = saved ? JSON.parse(saved) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  });
   const [isSubscribed, setIsSubscribed] = useState(false);
 
   const handleToggleFeature = (id) => {
@@ -68,60 +83,67 @@ const App = () => {
     0,
   );
 
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(ORDER_STORAGE_KEY, JSON.stringify(order));
+    } catch {
+      // Ignora errores de almacenamiento en modo privado o sin cuota
+    }
+  }, [order]);
+
+  useEffect(() => {
+    document.title =
+      orderCount > 0 ? `CAFETAL · ${orderCount} en tu pedido` : BASE_TITLE;
+
+    return () => {
+      document.title = BASE_TITLE;
+    };
+  }, [orderCount]);
+
   return (
     <>
-      <main id="inicio">
-        <h1>CAFETAL — Café de Especialidad</h1>
+      <Navbar
+        navbar={navbarData}
+        orderCount={orderCount}
+        orderTotal={orderTotal}
+        onClearOrder={handleClearOrder}
+      />
 
-        <div id="catalogo">
+      <main id="inicio">
+        <h1 className={styles.pageTitle}>CAFETAL — Café de Especialidad</h1>
+
+        <div id="catalogo" className={styles.anchorSection}>
           <Section
             eyebrow="Catálogo de temporada"
             title="Nuestros cafés recién tostados"
           >
-        <div className={styles.catalogToolbar}>
-          <CategoryFilter
-            categories={categories}
-            selected={selectedCategory}
-            onSelect={setSelectedCategory}
-          />
-
-          <div className={styles.orderSummary}>
-            <p className={styles.orderStatus} aria-live="polite">
-              {orderCount === 0
-                ? "Tu pedido está vacío."
-                : `Pedido: ${orderCount} ${orderCount === 1 ? "café" : "cafés"} · $${orderTotal.toFixed(2)}`}
-            </p>
-            {orderCount > 0 && (
-              <button
-                type="button"
-                className={styles.clearButton}
-                onClick={handleClearOrder}
-              >
-                Vaciar pedido
-              </button>
-            )}
-          </div>
-        </div>
-
-        {visibleProducts.length === 0 ? (
-          <p className={styles.emptyState}>
-            No hay cafés disponibles en la categoría «{selectedCategory}».
-          </p>
-        ) : (
-          <div className={styles.productGrid}>
-            {visibleProducts.map((product) => (
-              <ProductCard
-                key={product.id}
-                product={product}
-                onAdd={handleAddToOrder}
+            <div className={styles.catalogToolbar}>
+              <CategoryFilter
+                categories={categories}
+                selected={selectedCategory}
+                onSelect={setSelectedCategory}
               />
-            ))}
-          </div>
-        )}
+            </div>
+
+            {visibleProducts.length === 0 ? (
+              <p className={styles.emptyState}>
+                No hay cafés disponibles en la categoría «{selectedCategory}».
+              </p>
+            ) : (
+              <div className={styles.productGrid}>
+                {visibleProducts.map((product) => (
+                  <ProductCard
+                    key={product.id}
+                    product={product}
+                    onAdd={handleAddToOrder}
+                  />
+                ))}
+              </div>
+            )}
           </Section>
         </div>
 
-        <div id="origen">
+        <div id="origen" className={styles.anchorSection}>
           <Section eyebrow="Nuestra esencia" title="Origen y especificaciones">
             {initialFeatures.map((feature) => (
               <FeatureCard
@@ -146,6 +168,20 @@ const App = () => {
             )}
           </p>
         </Section>
+
+        <div id="testimonios" className={styles.anchorSection}>
+          <Section
+            eyebrow="Comunidad CAFETAL"
+            title="Lo que dicen nuestros clientes"
+          >
+            {initialTestimonials.map((testimonial) => (
+              <TestimonialCard
+                key={testimonial.id}
+                testimonial={testimonial}
+              />
+            ))}
+          </Section>
+        </div>
 
         <SubscriptionBanner
           plan={subscriptionPlan}
